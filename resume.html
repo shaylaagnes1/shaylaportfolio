@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume | Shayla Ismael</title>
+
+  <!-- Handwritten marker font for the logo + headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Permanent+Marker&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- Settings you can tweak ---------- */
+    :root {
+      --text: #222;
+      --accent: #043c9a;
+      --hand-font: "Just Another Hand", "Permanent Marker", cursive;
+      --title-font: "Permanent Marker", "Rock Salt", cursive;  /* same as the PORTFOLIO title */
+      --body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; transition: opacity .2s ease, text-decoration-thickness .2s ease; }
+    a:hover { opacity: .55; text-decoration-thickness: 2px; }
+
+    /* ---------- Header (same as the other pages) ---------- */
+    header {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+    }
+    .logo {
+      font-family: var(--hand-font);
+      font-size: 52px;
+      line-height: 1;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      filter: url(#rough);
+    }
+    .logo:hover { opacity: .7; }
+
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 40px; }
+    nav a { font-size: 11px; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; letter-spacing: .3px; }
+
+    .icons { display: flex; gap: 12px; align-items: center; }
+    .icons a { display: inline-flex; }
+    .icons svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    #menu-toggle { display: none; }
+    .menu-button { display: none; cursor: pointer; font-size: 26px; line-height: 1; user-select: none; }
+
+    /* ---------- Page content ---------- */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px 40px 70px;
+    }
+
+    .heading-row { display: flex; align-items: center; gap: 22px; margin-bottom: 8px; }
+    .heading-row img { width: 92px; height: auto; display: block; }
+    h1 {
+      font-family: var(--title-font);
+      font-weight: normal;
+      font-size: 50px;
+      line-height: 1;
+      margin: 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      filter: url(#rough);
+    }
+
+    .contact { margin: 0 0 22px; }
+    .download {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      text-decoration: none;
+      position: relative;
+      transition: background .2s ease, color .2s ease;
+    }
+    /* little blue square, like the tags on the home page */
+    .download::before {
+      content: "";
+      position: absolute;
+      left: -6px; top: -6px;
+      width: 9px; height: 9px;
+      background: var(--accent);
+      outline: 1px solid var(--accent);
+      border: 1px solid #fff;
+    }
+    .download:hover { background: var(--text); color: #fff; opacity: 1; }
+
+    /* Section headings: EDUCATION / EXPERIENCE / SKILLS */
+    h2 {
+      font-family: var(--title-font);
+      font-weight: normal;
+      font-size: 28px;
+      line-height: 1;
+      margin: 46px 0 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 6px;
+      filter: url(#rough);
+    }
+
+    .job { margin-bottom: 26px; }
+    .job h3 { margin: 0; font-size: 14px; font-weight: 700; }
+    .role { margin: 12px 0 0; font-style: italic; font-size: 12.5px; }
+    .role .dates { font-style: normal; color: #555; }
+
+    ul.bullets { margin: 4px 0 0; padding-left: 18px; }
+    ul.bullets li { margin-bottom: 3px; }
+
+    .edu p { margin: 0 0 2px; }
+    .skills p { margin: 10px 0 0; font-style: italic; }
+    .skills ul { margin: 2px 0 0; padding-left: 18px; }
+
+    footer { text-align: center; font-size: 10px; color: #555; padding: 20px 0 24px; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 800px) {
+      header { padding: 20px 24px; }
+      .logo { font-size: 42px; }
+      .menu-button { display: block; order: 3; }
+      .icons { margin-left: auto; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: #fff;
+        padding: 8px 24px 20px;
+        z-index: 10;
+        border-bottom: 1px solid #eee;
+      }
+      nav ul { flex-direction: column; gap: 16px; }
+      #menu-toggle:checked ~ nav { display: block; }
+
+      main { padding: 16px 24px 48px; }
+      h1 { font-size: 40px; }
+      .heading-row img { width: 76px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Roughens edges so the handwriting looks drawn with a marker -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+    </filter>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <a class="logo" href="index.html">Shayla Ismael</a>
+
+    <input type="checkbox" id="menu-toggle" />
+
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="experiences.html">Experiences</a></li>
+      </ul>
+    </nav>
+
+    <div class="icons">
+      <a href="https://www.linkedin.com/in/shaylaismael0121/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10.5" x2="8" y2="16.5"/><circle cx="8" cy="7.7" r=".6"/><path d="M12 16.5v-6M12 13c0-1.7 1.2-2.5 2.5-2.5S17 11.3 17 13v3.5"/></svg>
+      </a>
+      <a href="mailto:shaylaismael@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,7 12,13.5 21,7"/></svg>
+      </a>
+    </div>
+
+    <label class="menu-button" for="menu-toggle" aria-label="Toggle menu">&#9776;</label>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <div class="heading-row">
+      <h1>Resume</h1>
+      <img src="images/sketch.png" alt="" />
+    </div>
+
+    <p class="contact">New York, New York &nbsp;|&nbsp; <a href="mailto:shaylaismael@gmail.com">shaylaismael@gmail.com</a></p>
+
+    <!-- The PDF sits in the same folder as this page. Replace it to update your resume. -->
+    <a class="download" href="Shayla-Ismael-Resume.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+
+    <!-- ===== EDUCATION ===== -->
+    <h2>Education</h2>
+    <div class="edu">
+      <p><strong>Syracuse University Honors Program (2027)</strong></p>
+      <p>S.I. Newhouse School of Public Communications, Bachelor of Science in Public Relations</p>
+      <p>Minor in Information Management and Technology</p>
+    </div>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <h2>Experience</h2>
+
+    <div class="job">
+      <h3>Timberland | Summer 2026</h3>
+      <p class="role">Marketing and Press Intern</p>
+      <ul class="bullets">
+        <li>Researched emerging media platforms, consumer trends, and evolving brand discovery behaviors.</li>
+        <li>Identified an opportunity to strengthen Timberland's Pinterest presence; developed and presented a strategic initiative that was adopted and implemented by the social media team.</li>
+        <li>Assisted with seasonal lookbooks, marketing materials, and creative development.</li>
+        <li>Supported media and influencer gifting.</li>
+        <li>Created graphics and visual assets for internal marketing and communications initiatives.</li>
+        <li>Gained hands-on retail experience at Timberland's SoHo store.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Lindsey Media | Summer 2025-Fall 2025</h3>
+      <p class="role">Public Relations Intern</p>
+      <ul class="bullets">
+        <li>Supported NYFW events with digital design materials (press kits, social assets, invites).</li>
+        <li>Spearheaded influencer research and outreach, for gifting.</li>
+        <li>Utilized Launchmetrics to manage sample trafficking, including logging in and checking out fashion pulls.</li>
+        <li>Pitched to editors.</li>
+        <li>Researched brands to collaborate with for client events.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>University Girl | Fall 2023-Fall 2026</h3>
+
+      <p class="role">Print Writer <span class="dates">| Fall 2026</span></p>
+      <ul class="bullets">
+        <li>Collaborated with editors to research, write, and developed feature articles for the University Girl print magazine, published at the close of each semester.</li>
+      </ul>
+
+      <p class="role">Editor-in-Chief <span class="dates">| 2025–2026</span></p>
+      <ul class="bullets">
+        <li>Direct editorial vision and content strategy across print, web, and social platforms to maintain brand voice and creative cohesion.</li>
+        <li>Lead a 30+ member executive board, managing deadlines, production workflows, and cross-departmental collaboration.</li>
+        <li>Improved web and social engagement metrics to optimize audience growth, generating over 40K views across platforms.</li>
+        <li>Oversee lifestyle and fashion storytelling by coordinating large-scale photoshoots, partnerships, and publication launches.</li>
+      </ul>
+
+      <p class="role">Creative Director <span class="dates">| Spring 2025</span></p>
+      <ul class="bullets">
+        <li>Guided art direction for photoshoots and campaigns, including styling, photography, and graphic design.</li>
+        <li>Built and presented mood boards, creative briefs, and visual concepts for internal and external collaborations.</li>
+        <li>Managed design execution under tight deadlines and budgets.</li>
+      </ul>
+
+      <p class="role">Writer &amp; Creative Assistant <span class="dates">| 2023–2024</span></p>
+      <ul class="bullets">
+        <li>Authored feature articles and profile pieces with visual storytelling in mind.</li>
+        <li>Assisted with layout design and editorial visuals for print and online editions.</li>
+        <li>Pitched story ideas and supported brand partnerships.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Delta Delta Delta | Spring 2025-Present</h3>
+
+      <p class="role">Director of Recruitment Events <span class="dates">Spring 2026-Present</span></p>
+      <ul class="bullets">
+        <li>Spearheading the planning and execution of all spring recruitment events, overseeing logistics from concept through completion.</li>
+        <li>Manages a $30K event budget, allocating funds across all event needs.</li>
+        <li>Coordinates with vendors and internal teams to ensure seamless execution across all recruitment events.</li>
+        <li>Create mood boards and creative concepts for five themed recruitment days, establishing cohesive visual experiences.</li>
+        <li>Pitches to brands for collaboration successfully working with David's Protein, Bloom Nutrition, MCo Beauty, Good Molecules and Red Bull.</li>
+      </ul>
+
+      <p class="role">Director of Lifetime Membership (Event Planner) <span class="dates">Spring 2025-Spring 2026</span></p>
+      <ul class="bullets">
+        <li>Secured brand partnerships with Celsius, Moroccan Oil, and Glossier.</li>
+        <li>Planned and executed community-building events, including brunches, fitness classes, and social outings.</li>
+        <li>Served as liaison between active members and alumni.</li>
+        <li>Communicated with vendors to ensure successful events.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Hill Communications | Fall 2023-Present</h3>
+
+      <p class="role">Account Supervisor for Phoebe's Lounge and Restaurant <span class="dates">Fall 2026</span></p>
+      <ul class="bullets">
+        <li>Conducted SEO and GEO research to implement during website refresh.</li>
+        <li>Developed influencer engagement initiatives and TikTok collaborations, generating in-person visits and social media coverage from 50% of targeted influencers.</li>
+        <li>Organized content creation days and collaborated with professional photographers.</li>
+        <li>Planned and executed events to drive student engagement.</li>
+        <li>Successfully pitched to CNY journalist for 50<sup>th</sup> Anniversary coverage from CitrusTV, Syracuse.com, and Spectrum News.</li>
+        <li>Efforts resulted in 20% increase in views and a 10% increase in followers.</li>
+      </ul>
+
+      <p class="role">Account Associate <span class="dates">Fall 2023-Spring 2026</span></p>
+      <ul class="bullets">
+        <li>Collaborated on client campaigns within the Syracuse community, focusing on branding and engagement growth.</li>
+        <li>Designed social media graphics and promotional materials in Canva to support pitches and campaigns.</li>
+        <li>Developed press releases, media placements, and creative briefs across multiple sectors.</li>
+        <li>Conducted surveys and data analysis to inform creative direction and campaign messaging.</li>
+        <li>Contributed to experiential marketing efforts, including pop-up shops and on-campus activations.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Stylist Assistant For Melissa Polo | Summer 2024</h3>
+      <p class="role">Stylist Assistant</p>
+      <ul class="bullets">
+        <li>Built and scheduled weekly Instagram content guided by market trends.</li>
+        <li>Assisted lead stylist with wardrobe selection, fittings, and client preparation for photoshoots.</li>
+        <li>Maintained detailed inventory of all garments and accessories during shoots.</li>
+        <li>Steamed, tailored, and prepped clothing to ensure on-camera readiness.</li>
+      </ul>
+    </div>
+
+    <!-- ===== SKILLS ===== -->
+    <h2>Skills</h2>
+    <div class="skills">
+      <p>Industry</p>
+      <ul><li>APStyle, MuckRack, Brandwatch, Launchmetrics, GitHub, Visual Studio Code, Gemini, Claude</li></ul>
+      <p>Adobe</p>
+      <ul><li>InDesign, Premiere Pro, Illustrator, Photoshop</li></ul>
+      <p>Microsoft Suite</p>
+      <ul><li>Word, Excel, and PowerPoint</li></ul>
+    </div>
+
+  </main>
+
+  <footer>© 2027 by Shayla Ismael</footer>
+
+</body>
+</html>

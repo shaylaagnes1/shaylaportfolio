@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shayla Ismael | Portfolio</title>
+
+  <!-- Chunky marker font for the big PORTFOLIO title -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- Settings you can tweak ---------- */
+    :root {
+      --paper: #f3f3f1;                 /* page color */
+      --ink: #111;                      /* text color */
+      --accent: #043c9a;                /* little square on each tag (matches the blue sketch) */
+      --title-font: "Permanent Marker", "Rock Salt", cursive;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      /* Soft paper grain */
+      background-color: var(--paper);
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* The whole page is one big stage; tags are placed on it with percentages */
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: max(100vh, 680px);
+    }
+
+    /* ---------- Top: tagline + framed sketch ---------- */
+    .top {
+      position: absolute;
+      top: 8%;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+    .top h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.2px;
+      text-transform: uppercase;
+    }
+    .top p {
+      margin: 6px 0 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .2px;
+      text-transform: uppercase;
+    }
+    /* Transparent sketch sits straight on the paper (no box) */
+    .frame { display: inline-block; width: 130px; }
+    .frame img { display: block; width: 100%; }
+
+    /* ---------- Floating nav tags ---------- */
+    .tag {
+      position: absolute;
+      padding: 4px 10px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s ease, color .2s ease;
+    }
+    /* the little square in the top-left corner */
+    .tag::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      border: 1px solid #fff;
+      outline: 1px solid var(--accent);
+    }
+    .tag:hover { background: var(--ink); color: #fff; }
+
+    /* Where each tag floats (top / left in %). Nudge these to rearrange. */
+    .t-writing     { left: 13%; top: 31%; }
+    .t-about       { left: 31%; top: 40%; }
+    .t-home        { left: 74%; top: 27%; }
+    .t-resume      { left: 62%; top: 40%; }
+    .t-experiences { left: 70%; top: 73%; }
+
+    /* ---------- Giant scratchy title ---------- */
+    .title {
+      position: absolute;
+      top: 48%;
+      left: 0;
+      right: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .08em;
+      font-family: var(--title-font);
+      font-weight: normal;
+      font-size: clamp(56px, 11vw, 150px);
+      letter-spacing: .06em;
+      line-height: 1;
+      text-transform: uppercase;
+      filter: url(#rough);
+    }
+    .title svg {
+      width: .75em;
+      height: .75em;
+      stroke: var(--ink);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      fill: none;
+      flex: none;
+    }
+
+    /* ---------- Bottom info ---------- */
+    .bottom {
+      position: absolute;
+      bottom: 6%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+    .bottom strong { font-weight: 600; letter-spacing: .2px; }
+    .bottom .year { display: block; margin-top: 18px; }
+
+    /* ---------- Mobile: stack everything ---------- */
+    @media (max-width: 800px) {
+      .stage { display: flex; flex-direction: column; align-items: center; padding: 48px 20px 40px; min-height: 100vh; }
+      .top, .title, .bottom { position: static; }
+      .top h2 { font-size: 16px; }
+      .title { margin: 44px 0 28px; font-size: clamp(40px, 13vw, 90px); }
+      .nav-tags { display: flex; flex-wrap: wrap; gap: 18px 16px; justify-content: center; margin-bottom: 36px; order: 3; }
+      .tag { position: relative; left: auto; top: auto; }
+      .bottom { order: 4; }
+    }
+    /* On desktop, the wrapper doesn't affect layout */
+    @media (min-width: 801px) { .nav-tags { display: contents; } }
+  </style>
+</head>
+<body>
+
+  <!-- Roughens the title so it looks drawn with charcoal / marker -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7"/>
+    </filter>
+    <!-- Hand-drawn asterisk used on either side of the title -->
+    <symbol id="asterisk" viewBox="0 0 100 100">
+      <path d="M50 6 L52 94 M10 28 L91 72 M92 26 L8 74"/>
+    </symbol>
+  </svg>
+
+  <main class="stage">
+
+    <!-- ===== Top: tagline + sketch ===== -->
+    <header class="top">
+      <h2>Turning ideas into stories.</h2>
+      <p>Creative storyteller &amp; communicator</p>
+      <div class="frame">
+        <img src="images/sketch.png" alt="Sketch of Shayla" />
+      </div>
+    </header>
+
+    <!-- ===== Floating menu tags (click to go to each page) ===== -->
+    <nav class="nav-tags" aria-label="Main">
+      <a class="tag t-writing"     href="writing.html">Writing</a>
+      <a class="tag t-about"       href="about.html">About Me</a>
+      <a class="tag t-home"        href="index.html">Home</a>
+      <a class="tag t-resume"      href="resume.html">Resume</a>
+      <a class="tag t-experiences" href="experiences.html">Experiences</a>
+    </nav>
+
+    <!-- ===== Big title ===== -->
+    <h1 class="title">
+      <svg aria-hidden="true"><use href="#asterisk"/></svg>
+      Portfolio
+      <svg aria-hidden="true"><use href="#asterisk"/></svg>
+    </h1>
+
+    <!-- ===== Bottom info ===== -->
+    <footer class="bottom">
+      <strong>Shayla Ismael</strong><br />
+      Public Relations · Syracuse University
+      <span class="year">2027</span>
+    </footer>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Writing | Shayla Ismael</title>
+
+  <!-- Handwritten marker font for the logo + headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Permanent+Marker&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- Settings you can tweak ---------- */
+    :root {
+      --text: #222;
+      --accent: #043c9a;
+      --hand-font: "Just Another Hand", "Permanent Marker", cursive;
+      --title-font: "Permanent Marker", "Rock Salt", cursive;  /* same as the PORTFOLIO title */
+      --body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; transition: opacity .2s ease, text-decoration-thickness .2s ease; }
+    a:hover { opacity: .6; text-decoration-thickness: 2px; }
+
+    /* ---------- Header (same as the other pages) ---------- */
+    header {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+    }
+    .logo {
+      font-family: var(--hand-font);
+      font-size: 52px;
+      line-height: 1;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      filter: url(#rough);
+    }
+    .logo:hover { opacity: .7; }
+
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 40px; }
+    nav a { font-size: 11px; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; letter-spacing: .3px; }
+
+    .icons { display: flex; gap: 12px; align-items: center; }
+    .icons a { display: inline-flex; }
+    .icons svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    #menu-toggle { display: none; }
+    .menu-button { display: none; cursor: pointer; font-size: 26px; line-height: 1; user-select: none; }
+
+    /* ---------- Newsletter-style page ---------- */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 40px 70px;
+    }
+
+    /* Big title with arrows pointing in from both sides */
+    .masthead { display: flex; align-items: center; gap: 22px; margin-bottom: 8px; }
+    .arrow { flex: 1; height: 1px; background: var(--text); position: relative; }
+    .arrow.right::after, .arrow.left::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      border: 4.5px solid transparent;
+    }
+    .arrow.right::after  { right: -1px; border-left: 8px solid var(--text); }
+    .arrow.left::before  { left: -1px;  border-right: 8px solid var(--text); }
+
+    .title-wrap { display: flex; align-items: center; gap: 16px; }
+    .title-wrap img { width: 84px; height: auto; display: block; }
+    h1 {
+      font-family: var(--title-font);
+      font-weight: normal;
+      font-size: clamp(48px, 9vw, 84px);
+      line-height: .9;
+      margin: 0;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      filter: url(#rough);
+    }
+
+    .tagline {
+      text-align: center;
+      font-family: var(--hand-font);
+      font-size: 34px;
+      line-height: 1.1;
+      margin: 8px 0 26px;
+      filter: url(#rough);
+    }
+
+    /* Blue feature banner (like the orange one in the inspiration) */
+    .feature {
+      background: var(--accent);
+      color: #fff;
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .feature .badge {
+      font-family: var(--title-font);
+      font-size: 34px;
+      line-height: .9;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      filter: url(#rough);
+    }
+    .feature .cover { flex: none; width: 150px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,.35); transition: transform .25s ease; }
+    .feature .cover:hover { opacity: 1; transform: rotate(-2deg) scale(1.03); }
+    .feature .cover img { display: block; width: 100%; height: auto; }
+    .feature h2 { margin: 0 0 6px; font-size: 18px; font-weight: 400; letter-spacing: .3px; text-transform: uppercase; }
+    .feature p { margin: 0 0 12px; font-size: 14px; max-width: 480px; }
+    .feature a { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+
+    /* Dotted divider between sections */
+    .divider { border: 0; border-top: 2px dotted #bbb; margin: 34px 0; }
+
+    /* Section header: huge marker word + "I've written" with an arrow */
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 {
+      font-family: var(--title-font);
+      font-weight: normal;
+      font-size: 58px;
+      line-height: .85;
+      margin: 0;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      filter: url(#rough);
+    }
+    .section-head .sub { display: flex; align-items: center; gap: 12px; margin-top: 10px; max-width: 360px; }
+    .section-head .sub span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+
+    /* Article cards */
+    .articles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    .card { display: block; text-decoration: none; transition: transform .25s ease; }
+    .card:hover { opacity: 1; transform: translateY(-4px); }
+    .card:hover .card-title { text-decoration: underline; }
+
+    /* Image slot. To add a picture, replace the <div class="thumb"> with:
+       <img class="thumb" src="images/your-photo.jpg" alt="..."> */
+    .thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: #eef2fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: var(--hand-font);
+      font-size: 26px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .thumb-wrap { position: relative; }
+    .thumb-wrap .thumb { margin-bottom: 10px; }
+    .newest {
+      position: absolute;
+      top: 10px; left: -6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      padding: 3px 10px;
+    }
+    .source { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--accent); }
+    .card-title { font-size: 14px; font-weight: 700; line-height: 1.3; margin: 2px 0 4px; }
+    .card p { margin: 0; font-size: 12px; font-style: italic; color: #444; }
+    .read { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+
+    footer { text-align: center; font-size: 10px; color: #555; padding: 20px 0 24px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 800px) {
+      header { padding: 20px 24px; }
+      .logo { font-size: 42px; }
+      .menu-button { display: block; order: 3; }
+      .icons { margin-left: auto; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: #fff;
+        padding: 8px 24px 20px;
+        z-index: 10;
+        border-bottom: 1px solid #eee;
+      }
+      nav ul { flex-direction: column; gap: 16px; }
+      #menu-toggle:checked ~ nav { display: block; }
+
+      main { padding: 10px 24px 48px; }
+      .arrow { display: none; }
+      .masthead { justify-content: center; }
+      .title-wrap img { width: 64px; }
+      .feature { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px; }
+      .feature .cover { width: 130px; }
+      .section-head h2 { font-size: 44px; }
+      .articles { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .articles { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Roughens edges so the handwriting looks drawn with a marker -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+    </filter>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <a class="logo" href="index.html">Shayla Ismael</a>
+
+    <input type="checkbox" id="menu-toggle" />
+
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="experiences.html">Experiences</a></li>
+      </ul>
+    </nav>
+
+    <div class="icons">
+      <a href="https://www.linkedin.com/in/shaylaismael0121/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10.5" x2="8" y2="16.5"/><circle cx="8" cy="7.7" r=".6"/><path d="M12 16.5v-6M12 13c0-1.7 1.2-2.5 2.5-2.5S17 11.3 17 13v3.5"/></svg>
+      </a>
+      <a href="mailto:shaylaismael@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,7 12,13.5 21,7"/></svg>
+      </a>
+    </div>
+
+    <label class="menu-button" for="menu-toggle" aria-label="Toggle menu">&#9776;</label>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <!-- Title with arrows + the blue sketch -->
+    <div class="masthead">
+      <div class="arrow right"></div>
+      <div class="title-wrap">
+        <h1>Writing</h1>
+        <img src="images/sketch.png" alt="" />
+      </div>
+      <div class="arrow left"></div>
+    </div>
+
+    <p class="tagline">stories, features &amp; fashion pieces</p>
+
+    <!-- Featured banner -->
+    <section class="feature">
+      <a class="cover" href="https://universitygirlsu.com/print/muse" target="_blank" rel="noopener">
+        <img src="images/muse-cover.jpg" alt="University Girl Magazine, Muse Edition cover" />
+      </a>
+      <div>
+        <div class="badge">Featured</div>
+        <h2>UGIRL: Muse Edition</h2>
+        <p>The Fall 2025 print edition of University Girl Magazine, which I had the joy of leading as Editor-in-Chief.</p>
+        <a href="https://universitygirlsu.com/print/muse" target="_blank" rel="noopener">Read the edition &rarr;</a>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Articles -->
+    <section>
+      <div class="section-head">
+        <h2>Articles</h2>
+        <div class="sub"><span>I've written</span><div class="arrow right"></div></div>
+      </div>
+
+      <div class="articles">
+
+        <a class="card" href="https://universitygirlsu.com/print/backstage" target="_blank" rel="noopener">
+          <div class="thumb-wrap">
+            <img class="thumb" style="object-position: top;" src="images/say-it-to-my-face.jpg" alt="Magazine spread for Say It to My Face by Shayla Ismael, in pink pixel type on yellow" />
+            <span class="newest">Newest</span>
+          </div>
+          <div class="source">University Girl &middot; Backstage Edition, p. 22</div>
+          <div class="card-title">Say It to My Face.</div>
+          <p>Why is it so easy to say things online that we would never say in person?</p>
+          <span class="read">Read &rarr;</span>
+        </a>
+
+        <a class="card" href="https://universitygirlsu.com/collegelife/2023/10/16/campus-stylists-dedicated-to-women-of-color" target="_blank" rel="noopener">
+          <!-- Illustration on white: shown whole (contain) so all five women fit -->
+          <img class="thumb" style="object-fit: contain; background: #fff; border: 1px solid #eee;" src="images/campus-stylists.jpg" alt="Illustration of five women with natural hair" />
+          <div class="source">University Girl &middot; Oct 2023</div>
+          <div class="card-title">Campus Stylists Dedicated to Women of Color</div>
+          <p>Here's to never having a bad hair day again.</p>
+          <span class="read">Read &rarr;</span>
+        </a>
+
+        <a class="card" href="https://universitygirlsu.com/collegelife/2024/10/24/how-to-be-a-baddie-on-a-budget?rq=baddie%20on%20a%20budget" target="_blank" rel="noopener">
+          <img class="thumb" style="object-position: 82% 50%;" src="images/baddie-on-a-budget.jpg" alt="Illustration of a baddie in a floral bandana, with the title Baddie on a Budget" />
+          <div class="source">University Girl &middot; Oct 2024</div>
+          <div class="card-title">How to Be a Baddie on a Budget</div>
+          <p>Achieving a high-maintenance look on a low-maintenance budget.</p>
+          <span class="read">Read &rarr;</span>
+        </a>
+
+        <a class="card" href="https://zippeddmagazine.com/why-are-we-dressing-like-children-again" target="_blank" rel="noopener">
+          <img class="thumb" style="object-position: 40% 50%;" src="images/zipped-magazine.jpg" alt="Two friends dancing in playful, feathered and pink outfits" />
+          <div class="source">Zipped Magazine</div>
+          <div class="card-title">Why Are We Dressing Like Children Again?</div>
+          <p>Barrettes, tights, and charm jewelry mark fashion's return to childhood.</p>
+          <span class="read">Read &rarr;</span>
+        </a>
+
+        <a class="card" href="https://universitygirlsu.com/print/muse" target="_blank" rel="noopener">
+          <img class="thumb" src="images/lauren-ervin.jpg" alt="Lauren Ervin DJing, from the Muse Edition feature" />
+          <div class="source">University Girl &middot; Muse Edition, Fall 2025, p. 23</div>
+          <div class="card-title">Lauren Ervin: The Girl Behind the Booth</div>
+          <p>Not just good for a girl, she's just good.</p>
+          <span class="read">Read &rarr;</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© 2027 by Shayla Ismael</footer>
+
+</body>
+</html>

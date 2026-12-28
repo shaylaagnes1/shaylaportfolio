@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Me | Shayla Ismael</title>
+
+  <!-- Handwritten font for the logo + heading. Swap for your own if you like. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Permanent+Marker&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- Settings you can tweak ---------- */
+    :root {
+      --text: #222;
+      --hand-font: "Just Another Hand", "Permanent Marker", cursive;
+      --title-font: "Permanent Marker", "Rock Salt", cursive;  /* same as the PORTFOLIO title */
+      --body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --max-width: 1000px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; transition: opacity .2s ease, text-decoration-thickness .2s ease; }
+    a:hover { opacity: .55; text-decoration-thickness: 2px; }
+
+    /* ---------- Header ---------- */
+    header {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+    }
+
+    /* Logo: replace this text with <img src="logo.png" alt="Shayla Ismael"> if you have one */
+    .logo {
+      font-family: var(--hand-font);
+      font-size: 52px;
+      filter: url(#rough);
+      line-height: 1;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .logo:hover { opacity: .7; text-decoration: none; }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 40px;
+    }
+    nav a {
+      font-size: 11px;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      letter-spacing: .3px;
+    }
+
+    .icons { display: flex; gap: 12px; align-items: center; }
+    .icons a { display: inline-flex; }
+    .icons svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Mobile menu toggle (hidden on desktop) */
+    #menu-toggle { display: none; }
+    .menu-button { display: none; cursor: pointer; font-size: 26px; line-height: 1; user-select: none; }
+
+    /* ---------- Main content ---------- */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 50px 40px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    /* Photo: replace the src below with your own image, e.g. "images/shayla.jpg" */
+    .photo { position: relative; }
+    .portrait { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 56% 50%; display: block; background: #eee; }
+    /* object-position crops the wide photo to a tall portrait, keeping Shayla in frame.
+       Increase the first % to shift the crop right, decrease to shift left. */
+
+    .heading-row { display: flex; align-items: center; gap: 22px; margin-bottom: 34px; }
+    .heading-row img { width: 92px; height: auto; display: block; }
+    .about h1 {
+      font-family: var(--title-font);
+      font-weight: normal;
+      font-size: 50px;
+      line-height: 1;
+      margin: 0;
+      filter: url(#rough);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .about p { margin: 0 0 18px; max-width: 420px; }
+
+    /* ---------- Footer ---------- */
+    footer { text-align: center; font-size: 10px; color: #555; padding: 20px 0 24px; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 800px) {
+      header { padding: 20px 24px; }
+      .logo { font-size: 42px; }
+      .menu-button { display: block; order: 3; }
+      .icons { margin-left: auto; }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 8px 24px 20px;
+        z-index: 10;
+        border-bottom: 1px solid #eee;
+      }
+      nav ul { flex-direction: column; gap: 16px; }
+      #menu-toggle:checked ~ nav { display: block; }
+
+      main { grid-template-columns: 1fr; gap: 32px; padding: 24px 24px 48px; }
+      .about p { max-width: none; }
+      .about h1 { font-size: 40px; }
+      .heading-row { margin-bottom: 24px; }
+      .heading-row img { width: 76px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Roughens edges so the handwriting looks drawn with a marker -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+    </filter>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <a class="logo" href="index.html">Shayla Ismael</a>
+
+    <!-- Hidden checkbox powers the mobile menu without JavaScript -->
+    <input type="checkbox" id="menu-toggle" />
+
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="experiences.html">Experiences</a></li>
+      </ul>
+    </nav>
+
+    <div class="icons">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/shaylaismael0121/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10.5" x2="8" y2="16.5"/><circle cx="8" cy="7.7" r=".6"/><path d="M12 16.5v-6M12 13c0-1.7 1.2-2.5 2.5-2.5S17 11.3 17 13v3.5"/></svg>
+      </a>
+      <!-- Email -->
+      <a href="mailto:shaylaismael@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,7 12,13.5 21,7"/></svg>
+      </a>
+    </div>
+
+    <label class="menu-button" for="menu-toggle" aria-label="Toggle menu">&#9776;</label>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+    <!-- Photo lives in the images/ folder next to this file. To swap it, change the src. -->
+    <div class="photo">
+      <img class="portrait" alt="Shayla leaning against a yellow wall on a street in Florence" src="images/portrait.jpg" />
+    </div>
+
+    <section class="about">
+      <div class="heading-row">
+        <h1>About Me</h1>
+        <!-- Blue sketch to the right of the heading. Resize it with .heading-row img in the CSS. -->
+        <img src="images/sketch.png" alt="" />
+      </div>
+
+      <p>Hi! I'm Shayla, a creative storyteller and aspiring communications professional based in the NYC metropolitan area. I'm currently studying Public Relations at Syracuse University's S.I. Newhouse School of Public Communications, with a minor in Information Management and Technology.</p>
+
+      <p>During my time at Syracuse, I've had the chance to explore so many different sides of the creative and communications world. From leading University Girl Magazine as Editor-in-Chief and writing press releases to traveling to Silicon Valley to learn about the future of AI, I've loved taking on new experiences, meeting inspiring people, and finding new ways to bring ideas to life.</p>
+
+      <p>I'm passionate about all things creativity, storytelling, and communication. Whether I'm working on a campaign, planning an event, or creating something from scratch, I love turning ideas into work that connects with people. Thanks for stopping by my little corner of the internet!</p>
+
+      <p><a href="mailto:shaylaismael@gmail.com">Feel free to get in touch.</a></p>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>© 2027 by Shayla Ismael</footer>
+
+</body>
+</html>

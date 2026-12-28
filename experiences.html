@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Experiences | Shayla Ismael</title>
+
+  <!-- Handwritten marker fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Permanent+Marker&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- Settings you can tweak ---------- */
+    :root {
+      --text: #222;
+      --accent: #043c9a;
+      --hand-font: "Just Another Hand", "Permanent Marker", cursive;
+      --title-font: "Permanent Marker", "Rock Salt", cursive;  /* same as the PORTFOLIO title */
+      --body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.no-scroll { overflow: hidden; }
+
+    a { color: inherit; transition: opacity .2s ease, text-decoration-thickness .2s ease; }
+    a:hover { opacity: .55; text-decoration-thickness: 2px; }
+
+    /* ---------- Header (same as the other pages) ---------- */
+    header {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+    }
+    .logo {
+      font-family: var(--hand-font);
+      font-size: 52px;
+      line-height: 1;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      filter: url(#rough);
+    }
+    .logo:hover { opacity: .7; }
+
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 40px; }
+    nav a { font-size: 11px; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; letter-spacing: .3px; }
+
+    .icons { display: flex; gap: 12px; align-items: center; }
+    .icons a { display: inline-flex; }
+    .icons svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    #menu-toggle { display: none; }
+    .menu-button { display: none; cursor: pointer; font-size: 26px; line-height: 1; user-select: none; }
+
+    /* ---------- Page content ---------- */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 40px 70px;
+    }
+
+    .heading-row { display: flex; align-items: center; gap: 22px; margin-bottom: 8px; }
+    .heading-row img { width: 92px; height: auto; display: block; }
+    h1 {
+      font-family: var(--title-font);
+      font-weight: normal;
+      font-size: 50px;
+      line-height: 1;
+      margin: 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      filter: url(#rough);
+    }
+    .intro { margin: 0 0 40px; max-width: 480px; }
+
+    /* ---------- Experience icons ---------- */
+    .experience-grid { display: flex; flex-wrap: wrap; gap: 40px 56px; }
+
+    .exp {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: center;
+      font: inherit;
+      color: inherit;
+      width: 240px;
+    }
+    /* Icons have transparent backgrounds, so they sit right on the page */
+    .exp img { display: block; width: 100%; height: auto; transition: transform .3s ease; }
+    .exp:hover img, .exp:focus-visible img { transform: rotate(-3deg) scale(1.05); }
+    .exp:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+    /* Label tag with the blue corner square, like the home page */
+    .exp .tag {
+      display: inline-block;
+      position: relative;
+      margin-top: 16px;
+      padding: 4px 10px;
+      border: 1px solid var(--text);
+      background: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .exp .tag::before {
+      content: "";
+      position: absolute;
+      left: -6px; top: -6px;
+      width: 9px; height: 9px;
+      background: var(--accent);
+      outline: 1px solid var(--accent);
+      border: 1px solid #fff;
+    }
+    .exp:hover .tag { background: var(--text); color: #fff; }
+    .exp .role { display: block; margin-top: 8px; font-size: 11px; font-style: italic; color: #555; }
+    .exp .hint { display: block; margin-top: 2px; font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: .4px; }
+
+    /* ---------- Gallery pop-up ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #fff;
+      overflow-y: auto;
+      display: none;
+      padding: 28px 40px 60px;
+    }
+    .modal.open { display: block; }
+
+    .modal-top { max-width: 1000px; margin: 0 auto 26px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .modal-top h2 {
+      font-family: var(--title-font);
+      font-weight: normal;
+      font-size: 40px;
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      filter: url(#rough);
+    }
+    .modal-top p { margin: 6px 0 0; font-style: italic; }
+    .modal-hint { font-size: 11px; font-style: normal !important; color: #888; text-transform: uppercase; letter-spacing: .4px; margin-top: 4px !important; }
+    .modal-desc { max-width: 1000px; margin: 0 auto 26px; }
+    .modal-desc:empty { display: none; }
+    .modal-desc p { max-width: 700px; margin: 0 0 14px; line-height: 1.7; }
+    .modal-desc a { text-decoration: underline; text-underline-offset: 2px; }
+    .close {
+      flex: none;
+      background: none;
+      border: 1px solid var(--text);
+      width: 38px; height: 38px;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .close:hover { background: var(--text); color: #fff; }
+
+    /* Photos flow into columns, each keeping its own shape */
+    .gallery { max-width: 1000px; margin: 0 auto; column-count: 3; column-gap: 16px; }
+    .gallery button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0 0 16px;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+      break-inside: avoid;
+      transition: transform .25s ease;
+    }
+    .gallery button:hover { transform: translateY(-3px); }
+    .gallery img { display: block; width: 100%; height: auto; }
+
+    /* Overlapping "pile of photos" layout */
+    .pile {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 10px 60px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .pile button {
+      width: var(--w, 31%);
+      margin: -2% -1.5%;
+      padding: 8px;
+      border: 0;
+      background: #fff;
+      cursor: zoom-in;
+      box-shadow: 0 2px 4px rgba(0,0,0,.18), 0 8px 18px rgba(0,0,0,.18);
+      transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--r, 0deg));
+      z-index: var(--z, 1);
+      position: relative;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .pile button img { display: block; width: 100%; height: auto; }
+    .pile button:hover, .pile button:focus-visible {
+      z-index: 100;
+      transform: translate(0, 0) rotate(0deg) scale(1.12);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+
+    /* Little play button on video thumbnails */
+    .has-video { position: relative; }
+    .has-video::after {
+      content: "\25B6";
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.55);
+      color: #fff;
+      font-size: 20px;
+      line-height: 52px;
+      padding-left: 4px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* Big single-photo view */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 20, 22, .94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img, .lightbox video { max-width: 100%; max-height: 100%; display: block; }
+    .lightbox video { display: none; background: #000; }
+    .lightbox.is-video img { display: none; }
+    .lightbox.is-video video { display: block; }
+    .lightbox .close { position: absolute; top: 18px; right: 18px; color: #fff; border-color: #fff; }
+    .lightbox .close:hover { background: #fff; color: #111; }
+
+    footer { text-align: center; font-size: 10px; color: #555; padding: 20px 0 24px; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 800px) {
+      header { padding: 20px 24px; }
+      .logo { font-size: 42px; }
+      .menu-button { display: block; order: 3; }
+      .icons { margin-left: auto; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: #fff;
+        padding: 8px 24px 20px;
+        z-index: 10;
+        border-bottom: 1px solid #eee;
+      }
+      nav ul { flex-direction: column; gap: 16px; }
+      #menu-toggle:checked ~ nav { display: block; }
+
+      main { padding: 16px 24px 48px; }
+      h1 { font-size: 36px; }
+      .heading-row img { width: 76px; }
+      .experience-grid { justify-content: center; }
+      .modal { padding: 20px 20px 48px; }
+      .modal-top h2 { font-size: 28px; }
+      .gallery { column-count: 2; column-gap: 12px; }
+      .gallery button { margin-bottom: 12px; }
+      .pile button { width: var(--wm, 46%); margin: -3% -2%; }
+    }
+    @media (max-width: 480px) {
+      .gallery { column-count: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Roughens edges so the handwriting looks drawn with a marker -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+    </filter>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <a class="logo" href="index.html">Shayla Ismael</a>
+
+    <input type="checkbox" id="menu-toggle" />
+
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="experiences.html">Experiences</a></li>
+      </ul>
+    </nav>
+
+    <div class="icons">
+      <a href="https://www.linkedin.com/in/shaylaismael0121/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10.5" x2="8" y2="16.5"/><circle cx="8" cy="7.7" r=".6"/><path d="M12 16.5v-6M12 13c0-1.7 1.2-2.5 2.5-2.5S17 11.3 17 13v3.5"/></svg>
+      </a>
+      <a href="mailto:shaylaismael@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,7 12,13.5 21,7"/></svg>
+      </a>
+    </div>
+
+    <label class="menu-button" for="menu-toggle" aria-label="Toggle menu">&#9776;</label>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <div class="heading-row">
+      <h1>Experiences</h1>
+      <img src="images/sketch.png" alt="" />
+    </div>
+    <p class="intro">Moments from the places I've worked and explored. Click an icon to see the photos.</p>
+
+    <!-- One button per experience. To add another, copy this block, change data-id,
+         the icon image and the text, then add a matching entry in the script below. -->
+    <div class="experience-grid">
+      <button class="exp" type="button" data-id="timberland" aria-haspopup="dialog">
+        <img src="images/timberland-icon.png" alt="Hand-drawn Timberland boots" />
+        <span class="tag">Timberland</span>
+        <span class="role">Marketing &amp; Press Intern &middot; Summer 2026</span>
+        <span class="hint">Click to see photos</span>
+      </button>
+
+      <button class="exp" type="button" data-id="brag" aria-haspopup="dialog">
+        <img src="images/brag-icon.png" alt="BRAG - Black Retail Action Group logo" style="width: 100%; margin: 0 auto; padding: 38px 0;" />
+        <span class="tag">BRAG</span>
+        <span class="role">Black Retail Action Group</span>
+        <span class="hint">Click to see photos</span>
+      </button>
+
+      <button class="exp" type="button" data-id="nyfw" aria-haspopup="dialog">
+        <img src="images/nyfw-icon.png" alt="Fashion illustration of a model in an oversized yellow blazer and ruffled skirt" style="width: auto; max-height: 280px; margin: 0 auto;" />
+        <span class="tag">NYFW</span>
+        <span class="role">Lindsey Media &middot; September 2025</span>
+        <span class="hint">Click to see photos</span>
+      </button>
+
+      <button class="exp" type="button" data-id="silicon-valley" aria-haspopup="dialog">
+        <img src="images/golden-gate-icon.png" alt="Hand-drawn Golden Gate Bridge" />
+        <span class="tag">Silicon Valley</span>
+        <span class="role">Silicon Valley Immersion Trip</span>
+        <span class="hint">Click to see photos</span>
+      </button>
+
+      <button class="exp" type="button" data-id="study-abroad" aria-haspopup="dialog">
+        <img src="images/airplane-icon.png" alt="Hand-drawn blue airplane" style="width: 88%; margin: 0 auto;" />
+        <span class="tag">Study Abroad</span>
+        <span class="role">Spring 2026 &middot; Florence, Italy</span>
+        <span class="hint">Click to see photos</span>
+      </button>
+    </div>
+
+  </main>
+
+  <footer>© 2027 by Shayla Ismael</footer>
+
+  <!-- ============ GALLERY POP-UP ============ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-top">
+      <div>
+        <h2 id="modal-title"></h2>
+        <p id="modal-sub"></p>
+        <p id="modal-hint" class="modal-hint"></p>
+      </div>
+      <button class="close" type="button" id="modal-close" aria-label="Close gallery">&times;</button>
+    </div>
+    <div class="modal-desc" id="modal-desc"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <!-- Big photo view -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+    <button class="close" type="button" id="lightbox-close" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <video id="lightbox-video" controls playsinline></video>
+  </div>
+
+  <script>
+    /* ---------- Your experiences and their photos ----------
+       Photos live in images/web/. Add more photos by adding lines to "photos". */
+    var EXPERIENCES = {
+      timberland: {
+        title: "Timberland",
+        sub: "Marketing and Press Intern | Summer 2026",
+        desc: "<p>In Summer 2026, I completed a 10-week internship at <a href='https://www.linkedin.com/company/timberland/' target='_blank' rel='noopener'>Timberland</a>, where I worked on the Marketing and Press team.</p><p>I collaborated across press, marketing, and social media, and also got to work on graphic design projects. It was an incredibly impactful summer, and I’m grateful for everything I learned along the way, including the chance to bring new insights and ideas to the social team.</p>",
+        layout: "pile",
+        photos: [
+          { src: "images/web/timberland-4935.jpg", alt: "Shayla standing beside a giant Timberland boot print on the wall" },
+          { src: "images/web/timberland-5118.jpg", alt: "Shayla and a coworker posing with framed Timberland posters" },
+          { src: "images/web/timberland-5046.jpg", alt: "Shayla's Timberland ID badge on an internal Timberland folder" },
+          { src: "images/web/timberland-0059.jpg", alt: "Timberland logo" }
+        ]
+      },
+      brag: {
+        title: "BRAG",
+        sub: "Black Retail Action Group",
+        desc: "<p>I’m so grateful to be a part of <a href='https://www.linkedin.com/company/brag--black-retail-action-group/' target='_blank' rel='noopener'>BRAG - Black Retail Action Group</a>, a nonprofit that gives early-career Black students the opportunity to build their futures in the retail space.</p><p>Through BRAG, I was welcomed into the 2026 internship cohort, which led to my summer as a Marketing and Press intern at Timberland, and I was honored to be one of the scholars celebrated at the Holiday Scholarship & Awards Benefit.</p>",
+        layout: "pile",
+        photos: [
+          { src: "images/web/brag-04.jpg", alt: "BRAG graphic: Meet our 2026 internship cohort, featuring Shayla" },
+          { src: "images/web/brag-05.jpg", alt: "Scholars holding their framed awards at the BRAG benefit" },
+          { src: "images/web/brag-02.jpg", alt: "BRAG graphic: Voices of Our Scholars, with Shayla's quote about the scholarship" },
+          { src: "images/web/brag-03.jpg", alt: "Sign for the BRAG Holiday Scholarship & Awards Benefit, powered by Timberland" },
+          { src: "images/web/brag-06.jpg", alt: "A large group photo of the BRAG community" },
+          { src: "images/web/brag-01.jpg", alt: "Shayla and two friends at a BRAG event" }
+        ]
+      },
+      nyfw: {
+        title: "NYFW",
+        sub: "Lindsey Media | September 2025",
+        desc: "<p>In September 2025, I returned with <a href='https://www.linkedin.com/company/lindseymedia/' target='_blank' rel='noopener'>Lindsey Media</a> for NYFW, where I contributed to the Wiederhoeft and Dauphinette shows, gaining hands-on experience in production and event support.</p><p>When I wasn’t working backstage, I was in the office managing press emails, ensuring assets were delivered, and confirming guest RSVPs — a fast-paced but rewarding balance of behind-the-scenes and front-of-house responsibilities.</p>",
+        layout: "pile",
+        photos: [
+          { src: "images/web/nyfw-06.jpg", alt: "A model walking in a voluminous ivory ball gown" },
+          { src: "images/web/nyfw-video-01.jpg", video: "images/web/nyfw-video-01.mp4", alt: "Video: a model in a red sequined dress on the runway" },
+          { src: "images/web/nyfw-02.jpg", alt: "Models walking through a restaurant space during a show" },
+          { src: "images/web/nyfw-04.jpg", alt: "Smiling on a rooftop terrace in a black dress" },
+          { src: "images/web/nyfw-03.jpg", alt: "Close-up of a silver metallic beaded top" },
+          { src: "images/web/nyfw-video-02.jpg", video: "images/web/nyfw-video-02.mp4", alt: "Video: a model in a structured ivory gown walking the runway" },
+          { src: "images/web/nyfw-05.jpg", alt: "A backstage board of model photos and looks" },
+          { src: "images/web/nyfw-01.jpg", alt: "A clipping from an article about interning at Lindsey Media" }
+        ]
+      },
+      "silicon-valley": {
+        title: "Silicon Valley",
+        sub: "Silicon Valley Immersion Trip",
+        desc: "<p>Thanks to the <a href='https://www.linkedin.com/school/s.i.-newhouse-school-of-public-communications-at-syracuse-university/' target='_blank' rel='noopener'>S.I. Newhouse School of Public Communications at Syracuse University</a>, I was selected for the Silicon Valley Immersion Trip, where we toured and connected with employees at <a href='https://www.linkedin.com/company/uber-com/' target='_blank' rel='noopener'>Uber</a>, <a href='https://www.linkedin.com/company/adobe/' target='_blank' rel='noopener'>Adobe</a>, <a href='https://www.linkedin.com/company/anthropicresearch/' target='_blank' rel='noopener'>Anthropic</a>, <a href='https://www.linkedin.com/company/strava-inc./' target='_blank' rel='noopener'>Strava</a>, <a href='https://www.linkedin.com/company/reddit-com/' target='_blank' rel='noopener'>Reddit</a>, <a href='https://www.linkedin.com/company/google/' target='_blank' rel='noopener'>Google</a>, <a href='https://www.linkedin.com/company/meta/' target='_blank' rel='noopener'>Meta</a>, <a href='https://www.linkedin.com/company/lux-capital/' target='_blank' rel='noopener'>Lux Capital</a>, <a href='https://www.linkedin.com/company/upwork/' target='_blank' rel='noopener'>Upwork</a>, <a href='https://www.linkedin.com/company/teamhighwire/' target='_blank' rel='noopener'>Highwire</a>, <a href='https://www.linkedin.com/company/salesforce/' target='_blank' rel='noopener'>Salesforce</a>, <a href='https://www.linkedin.com/company/openai/' target='_blank' rel='noopener'>OpenAI</a>, and <a href='https://www.linkedin.com/company/kgo-tv/' target='_blank' rel='noopener'>KGO-TV</a> to better understand how technology, media, and communication continue to blend together.</p><p>Two big takeaways stood out. First, the growing power of agentic AI in the workplace, from improving productivity to experimenting with vibe coding to bring creative ideas to life. Second, in almost every conversation, storytelling remained at the heart of branding, communication, and product development.</p><p>I’m excited to bring these insights into my professional work and the classroom. We are in the middle of a technological revolution, and I can’t wait to keep exploring the possibilities.</p>",
+        layout: "pile",
+        photos: [
+          { src: "images/web/silicon-valley-5366.jpg", alt: "Two friends posing in front of the Meta sign" },
+          { src: "images/web/silicon-valley-5418.jpg", alt: "The colorful Google logo mural" },
+          { src: "images/web/silicon-valley-5567.jpg", alt: "Two friends on the blue ABC7 news set" },
+          { src: "images/web/silicon-valley-5624.jpg", alt: "Two friends posing in front of the Uber sign" },
+          { src: "images/web/silicon-valley-8317.jpg", alt: "Group photo around a conference table" },
+          { src: "images/web/silicon-valley-8760.jpg", alt: "Selfie in paper hats at a restaurant" }
+        ]
+      },
+      "study-abroad": {
+        title: "Study Abroad",
+        sub: "During my spring semester 2026 I studied abroad in Florence, Italy. I am so grateful to have been able to see the world.",
+        layout: "pile",   /* "pile" = overlapping photos; leave out for a tidy grid */
+        photos: [
+          { src: "images/web/study-abroad-13.jpg", alt: "Two friends in front of the glowing Eiffel Tower" },
+          { src: "images/web/study-abroad-10.jpg", alt: "The Trevi Fountain on a sunny day" },
+          { src: "images/web/study-abroad-06.jpg", alt: "Riding a camel across the dunes at sunset" },
+          { src: "images/web/study-abroad-video-01.jpg", video: "images/web/study-abroad-video-01.mp4", alt: "Video: a concert crowd with lasers and raised phones" },
+          { src: "images/web/study-abroad-01.jpg", alt: "Walking together along a stone wall lined with cypress trees" },
+          { src: "images/web/study-abroad-05.jpg", alt: "Friends laughing together at a candlelit dinner table" },
+          { src: "images/web/study-abroad-15.jpg", alt: "The Sagrada Família rising behind the trees" },
+          { src: "images/web/study-abroad-08.jpg", alt: "Posing in a stone archway above a city view" },
+          { src: "images/web/study-abroad-video-02.jpg", video: "images/web/study-abroad-video-02.mp4", alt: "Video: a golden-lit parliament building across the river at night" },
+          { src: "images/web/study-abroad-09.jpg", alt: "A pasta-making class with everyone holding fresh pasta" },
+          { src: "images/web/study-abroad-02.jpg", alt: "A camel caravan crossing golden sand dunes" },
+          { src: "images/web/study-abroad-17.jpg", alt: "Looking out over a city through a railing" },
+          { src: "images/web/study-abroad-07.jpg", alt: "Silhouettes against a bright patterned ceiling installation" },
+          { src: "images/web/study-abroad-12.jpg", alt: "The Eiffel Tower lit up at night" },
+          { src: "images/web/study-abroad-video-03.jpg", video: "images/web/study-abroad-video-03.mp4", alt: "Video: a horseback ride along a coastal trail" },
+          { src: "images/web/study-abroad-11.jpg", alt: "Posing on a stairwell in a white top and flared black pants" },
+          { src: "images/web/study-abroad-03.jpg", alt: "A chalk-style mural of musicians on an old wall" },
+          { src: "images/web/study-abroad-04.jpg", alt: "Yellow buildings with shutters and laundry hanging in the window" },
+          { src: "images/web/study-abroad-14.jpg", alt: "A red flag with a white star against a blue sky" },
+          { src: "images/web/study-abroad-16.jpg", alt: "A dimly lit room with framed photos covering the walls" }
+        ]
+      }
+    };
+
+    var modal = document.getElementById("modal");
+    var gallery = document.getElementById("gallery");
+    var lightbox = document.getElementById("lightbox");
+    var lightboxImg = document.getElementById("lightbox-img");
+    var lastFocus = null;
+
+    function openGallery(id, trigger) {
+      var exp = EXPERIENCES[id];
+      if (!exp) return;
+      lastFocus = trigger;
+      document.getElementById("modal-title").textContent = exp.title;
+      document.getElementById("modal-sub").textContent = exp.sub;
+      document.getElementById("modal-desc").innerHTML = exp.desc || "";
+      document.getElementById("modal-hint").textContent = exp.layout === "pile" ? "Hover a photo to bring it to the front \u00b7 click to open" : "Click a photo to open";
+      gallery.innerHTML = "";
+      var pile = exp.layout === "pile";
+      gallery.className = pile ? "pile" : "gallery";
+      /* Fewer photos = bigger photos in the pile */
+      var n = exp.photos.length;
+      gallery.style.setProperty("--w", n <= 4 ? "40%" : n <= 8 ? "34%" : "31%");
+      exp.photos.forEach(function (p, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        if (pile) {
+          /* Repeatable "random" tilt, shift and stacking order for each photo */
+          b.style.setProperty("--r", (((i * 37) % 15) - 7) + "deg");
+          b.style.setProperty("--tx", (((i * 29) % 25) - 12) + "px");
+          b.style.setProperty("--ty", (((i * 53) % 31) - 15) + "px");
+          b.style.setProperty("--z", (i * 7) % 17);
+        }
+        b.setAttribute("aria-label", (p.video ? "Play: " : "View larger: ") + p.alt);
+        var img = document.createElement("img");
+        img.src = p.src; img.alt = p.alt; img.loading = "lazy";
+        b.appendChild(img);
+        if (p.video) b.classList.add("has-video");
+        b.addEventListener("click", function () { openLightbox(p); });
+        gallery.appendChild(b);
+      });
+      modal.classList.add("open");
+      document.body.classList.add("no-scroll");
+      modal.scrollTop = 0;
+      document.getElementById("modal-close").focus();
+    }
+    function closeGallery() {
+      modal.classList.remove("open");
+      document.body.classList.remove("no-scroll");
+      if (lastFocus) lastFocus.focus();
+    }
+    var lightboxVideo = document.getElementById("lightbox-video");
+    function openLightbox(p) {
+      if (p.video) {
+        lightbox.classList.add("is-video");
+        lightboxVideo.src = p.video;
+        lightboxVideo.poster = p.src;
+        lightboxVideo.play().catch(function () {});
+      } else {
+        lightbox.classList.remove("is-video");
+        lightboxImg.src = p.src; lightboxImg.alt = p.alt;
+      }
+      lightbox.classList.add("open");
+      document.getElementById("lightbox-close").focus();
+    }
+    function closeLightbox() {
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute("src");
+      lightboxVideo.load();
+      lightbox.classList.remove("open");
+    }
+
+    document.querySelectorAll(".exp").forEach(function (btn) {
+      btn.addEventListener("click", function () { openGallery(btn.dataset.id, btn); });
+    });
+    document.getElementById("modal-close").addEventListener("click", closeGallery);
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+
+    /* Esc closes the photo first, then the gallery */
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (lightbox.classList.contains("open")) closeLightbox();
+      else if (modal.classList.contains("open")) closeGallery();
+    });
+  </script>
+
+</body>
+</html>
