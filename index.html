@@ -64,7 +64,28 @@
     }
     /* Transparent sketch sits straight on the paper (no box) */
     .frame { display: inline-block; width: 130px; }
+    .frame { position: relative; }
     .frame img { display: block; width: 100%; }
+
+    /* The sketch is two layers: the face, and just the two eyes on top.
+       Only the eyes animate, squishing flat for a moment like a blink.
+       Change 3.6s to blink more or less often. */
+    .frame .eyes {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      transform-origin: 50% 63.8%;   /* the height of the eyes in the drawing */
+      animation: eye-blink 3.6s ease-in-out infinite;
+    }
+    @keyframes eye-blink {
+      0%, 86%, 100% { transform: scaleY(1); }
+      90% { transform: scaleY(0.07); }
+    }
+    /* Respect visitors who turn animations off on their device */
+    @media (prefers-reduced-motion: reduce) {
+      .frame .eyes { animation: none; }
+    }
 
     /* ---------- Floating nav tags ---------- */
     .tag {
@@ -178,7 +199,8 @@
       <h2>Turning ideas into stories.</h2>
       <p>Creative storyteller &amp; communicator</p>
       <div class="frame">
-        <img src="images/sketch.png" alt="Sketch of Shayla" />
+        <img class="face" src="images/sketch-base.png" alt="Sketch of Shayla" />
+        <img class="eyes" src="images/sketch-eyes.png" alt="" />
       </div>
     </header>
 
