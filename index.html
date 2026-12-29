@@ -77,6 +77,8 @@
       height: 100%;
       transform-origin: 50% 63.8%;   /* the height of the eyes in the drawing */
       animation: eye-blink 3.6s ease-in-out infinite;
+      translate: var(--ex, 0px) var(--ey, 0px);   /* set by the script below so the eyes follow the cursor */
+      transition: translate 0.08s linear;
     }
     @keyframes eye-blink {
       0%, 86%, 100% { transform: scaleY(1); }
@@ -229,5 +231,23 @@
 
   </main>
 
+<script>
+  /* The eyes follow the cursor (or a finger) a few pixels in its direction. */
+  (function () {
+    var frame = document.querySelector(".frame");
+    var eyes = frame && frame.querySelector(".eyes");
+    if (!eyes || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var MAX_X = 3, MAX_Y = 2;   /* furthest the eyes can move, in px */
+    function look(x, y) {
+      var r = frame.getBoundingClientRect();
+      var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.45);
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var k = Math.min(1, d / 220);   /* closer cursor = smaller move */
+      frame.style.setProperty("--ex", (dx / d * MAX_X * k).toFixed(2) + "px");
+      frame.style.setProperty("--ey", (dy / d * MAX_Y * k).toFixed(2) + "px");
+    }
+    document.addEventListener("pointermove", function (e) { look(e.clientX, e.clientY); });
+  })();
+</script>
 </body>
 </html>

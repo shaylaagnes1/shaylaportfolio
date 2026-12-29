@@ -105,7 +105,23 @@
        Increase the first % to shift the crop right, decrease to shift left. */
 
     .heading-row { display: flex; align-items: center; gap: 22px; margin-bottom: 34px; }
-    .heading-row img { width: 92px; height: auto; display: block; }
+    .heading-row .sketch { width: 92px; }
+    /* Sketch = face + eyes layers. Eyes blink and follow the cursor (script at bottom). */
+    .sketch { position: relative; display: block; flex: none; }
+    .sketch img { display: block; width: 100%; height: auto; }
+    .sketch .eyes {
+      position: absolute; inset: 0;
+      transform-origin: 50% 63.8%;
+      animation: eye-blink 3.6s ease-in-out infinite;
+      translate: var(--ex, 0px) var(--ey, 0px);
+      transition: translate 0.08s linear;
+    }
+    @keyframes eye-blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.08); }
+    }
+    @media (prefers-reduced-motion: reduce) { .sketch .eyes { animation: none; } }
+
     .about h1 {
       font-family: var(--title-font);
       font-weight: normal;
@@ -146,7 +162,7 @@
       .about p { max-width: none; }
       .about h1 { font-size: 40px; }
       .heading-row { margin-bottom: 24px; }
-      .heading-row img { width: 76px; }
+      .heading-row .sketch { width: 76px; }
     }
   </style>
 </head>
@@ -202,7 +218,7 @@
       <div class="heading-row">
         <h1>About Me</h1>
         <!-- Blue sketch to the right of the heading. Resize it with .heading-row img in the CSS. -->
-        <img src="images/sketch.png" alt="" />
+        <span class="sketch"><img class="face" src="images/sketch-base.png" alt="" /><img class="eyes" src="images/sketch-eyes.png" alt="" /></span>
       </div>
 
       <p>Hi! I'm Shayla, a creative storyteller and aspiring communications professional based in the NYC metropolitan area. I'm currently studying Public Relations at Syracuse University's S.I. Newhouse School of Public Communications, with a minor in Information Management and Technology.</p>
@@ -218,5 +234,20 @@
   <!-- ============ FOOTER ============ -->
   <footer>© 2027 by Shayla Ismael</footer>
 
+<script>
+  /* The sketch's eyes follow the cursor (or a finger) a few pixels. */
+  (function () {
+    var frame = document.querySelector(".sketch");
+    var eyes = frame && frame.querySelector(".eyes");
+    if (!eyes || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.addEventListener("pointermove", function (e) {
+      var r = frame.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.45);
+      var d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 220);
+      frame.style.setProperty("--ex", (dx / d * 3 * k).toFixed(2) + "px");
+      frame.style.setProperty("--ey", (dy / d * 2 * k).toFixed(2) + "px");
+    });
+  })();
+</script>
 </body>
 </html>

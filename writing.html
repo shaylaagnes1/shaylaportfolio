@@ -92,7 +92,22 @@
     .arrow.left::before  { left: -1px;  border-right: 8px solid var(--text); }
 
     .title-wrap { display: flex; align-items: center; gap: 16px; }
-    .title-wrap img { width: 84px; height: auto; display: block; }
+    .title-wrap .sketch { width: 84px; }
+    /* Sketch = face + eyes layers. Eyes blink and follow the cursor (script at bottom). */
+    .sketch { position: relative; display: block; flex: none; }
+    .sketch img { display: block; width: 100%; height: auto; }
+    .sketch .eyes {
+      position: absolute; inset: 0;
+      transform-origin: 50% 63.8%;
+      animation: eye-blink 3.6s ease-in-out infinite;
+      translate: var(--ex, 0px) var(--ey, 0px);
+      transition: translate 0.08s linear;
+    }
+    @keyframes eye-blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.08); }
+    }
+    @media (prefers-reduced-motion: reduce) { .sketch .eyes { animation: none; } }
     h1 {
       font-family: var(--title-font);
       font-weight: normal;
@@ -223,7 +238,7 @@
       main { padding: 10px 24px 48px; }
       .arrow { display: none; }
       .masthead { justify-content: center; }
-      .title-wrap img { width: 64px; }
+      .title-wrap .sketch { width: 64px; }
       .feature { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px; }
       .feature .cover { width: 130px; }
       .section-head h2 { font-size: 44px; }
@@ -280,7 +295,7 @@
       <div class="arrow right"></div>
       <div class="title-wrap">
         <h1>Writing</h1>
-        <img src="images/sketch.png" alt="" />
+        <span class="sketch"><img class="face" src="images/sketch-base.png" alt="" /><img class="eyes" src="images/sketch-eyes.png" alt="" /></span>
       </div>
       <div class="arrow left"></div>
     </div>
@@ -375,5 +390,20 @@
 
   <footer>© 2027 by Shayla Ismael</footer>
 
+<script>
+  /* The sketch's eyes follow the cursor (or a finger) a few pixels. */
+  (function () {
+    var frame = document.querySelector(".sketch");
+    var eyes = frame && frame.querySelector(".eyes");
+    if (!eyes || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.addEventListener("pointermove", function (e) {
+      var r = frame.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.45);
+      var d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 220);
+      frame.style.setProperty("--ex", (dx / d * 3 * k).toFixed(2) + "px");
+      frame.style.setProperty("--ey", (dy / d * 2 * k).toFixed(2) + "px");
+    });
+  })();
+</script>
 </body>
 </html>
